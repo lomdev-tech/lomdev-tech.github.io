@@ -252,7 +252,8 @@
     <h2>联系我</h2>
     <div class="card">
       <div class="contact-icons">
-        <a class="icon-btn" id="emailBtn" href="#" title="邮箱" aria-label="通过邮箱联系我">
+        <a class="icon-btn" id="emailBtn" href="#" title="邮箱" aria-label="通过邮箱联系我"
+          onclick="var a='moc.kooltuo@uuimol'.split('').reverse().join('');if(navigator.clipboard)navigator.clipboard.writeText(a).catch(function(){});var t=document.getElementById('toast');if(t){t.textContent='正在打开邮件应用，邮箱也已复制';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600);}location.href='mailto:'+a;return false;">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
         </a>
         <a class="icon-btn" href="https://github.com/lomdev-tech" target="_blank" rel="noopener" title="GitHub" aria-label="我的 GitHub">
@@ -392,16 +393,7 @@
     const toast = document.getElementById('toast');
     btn.href = 'mailto:' + addr;
     let toastTimer;
-    btn.addEventListener('click', () => {
-      // fallback: also copy the address in case no mail app opens
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).catch(() => {});
-      }
-      toast.textContent = '正在打开邮件应用，邮箱也已复制';
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    });
+    // click is handled by the inline onclick so it works even if other scripts fail
   })();
 </script>
 <div id="toast" role="status"></div>
